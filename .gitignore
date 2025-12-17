@@ -1,0 +1,35 @@
+# Virtual Environment
+.venv/
+venv/
+env/
+
+# Flask
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# User Data (each user has their own local copy)
+watch_log.jsonl
+users.jsonl
+*.jsonl
+
+# Environment variables
+.env
+.env.local
+
+# Python
+pip-log.txt
+pip-delete-this-directory.txt
+.pytest_cache/

@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>B2 (BingeBot) - Viewing Tracker</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <h1>🎬 B2 (BingeBot)</h1>
+                    <p>Your Personal Viewing History Tracker</p>
+                </div>
+                <div class="statistics">
+                    <div class="stat-box">
+                        <div class="stat-value" id="statTotal">0</div>
+                        <div class="stat-label">Total Entries</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-value" id="statWatches">0</div>
+                        <div class="stat-label">Total Watches</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-value" id="statTV">0</div>
+                        <div class="stat-label">TV Shows</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-value" id="statMovies">0</div>
+                        <div class="stat-label">Movies</div>
+                    </div>
+                </div>
+            </div>
+            <div class="header-actions">
+                <button class="theme-toggle" id="themeToggle" title="Toggle Dark/Light Mode">
+                    <span id="themeIcon">🌙</span>
+                    <span id="themeText">Light</span>
+                </button>
+                <div class="user-section">
+                    <button class="user-btn" id="userBtn" title="User Profile">
+                        <span id="userIcon">👤</span>
+                    </button>
+                    <div class="user-menu" id="userMenu" style="display: none;">
+                        <div id="userProfile" style="display: none;">
+                            <img id="userPicture" class="user-picture" alt="Profile">
+                            <div class="user-info">
+                                <div id="userName" class="user-name">User Name</div>
+                                <div id="userEmail" class="user-email">user@example.com</div>
+                            </div>
+                            <button class="logout-btn" id="logoutBtn">Logout</button>
+                        </div>
+                        <div id="loginForm" style="display: block;">
+                            <h3>Login with Google</h3>
+                            <button class="google-btn" id="googleLoginBtn">
+                                <span>🔐</span> Sign in with Google
+                            </button>
+                            <p style="font-size: 0.85rem; margin-top: 1rem; opacity: 0.8;">Note: Use Google OAuth or enter your email manually for demo</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Platform Discovery Section -->
+            <section class="platform-section">
+                <h2>🎥 Discover on Platforms</h2>
+                
+                <div class="platform-selector">
+                    <button class="platform-btn active" data-platform="netflix">
+                        <span class="platform-icon">🎬</span>
+                        <span>Netflix</span>
+                    </button>
+                    <button class="platform-btn" data-platform="primevideo">
+                        <span class="platform-icon">🎯</span>
+                        <span>Prime Video</span>
+                    </button>
+                </div>
+
+                <div class="platform-filter">
+                    <button class="filter-btn active" data-type="all">All</button>
+                    <button class="filter-btn" data-type="tv">TV Shows</button>
+                    <button class="filter-btn" data-type="movie">Movies</button>
+                </div>
+
+                <div id="platformContent" class="platform-grid">
+                    <!-- Platform content will be loaded here -->
+                </div>
+            </section>
+
+            <!-- Divider -->
+            <hr class="section-divider">
+
+            <!-- Add New Entry Section -->
+            <section class="add-entry-section">
+                <h2>📝 Add New Viewing Entry</h2>
+                
+                <div class="form-group">
+                    <label for="searchTitle">Search Show/Movie Title *</label>
+                    <div class="search-input-container">
+                        <input 
+                            type="text" 
+                            id="searchTitle" 
+                            placeholder="e.g., Breaking Bad, Inception..."
+                            autocomplete="off"
+                        >
+                        <button id="searchBtn" class="btn-primary">🔍 Search</button>
+                    </div>
+                    <div id="searchResults" class="search-results" style="display: none;"></div>
+                </div>
+
+                <!-- Selected Result Display -->
+                <div id="selectedResult" class="selected-result" style="display: none;">
+                    <div class="result-card">
+                        <img id="selectedPoster" src="" alt="Poster" class="poster-thumbnail">
+                        <div class="result-info">
+                            <h3 id="selectedTitle"></h3>
+                            <p id="selectedDetails"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Form Fields -->
+                <form id="addEntryForm" style="display: none;">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="episodeInfo">Episode Info *</label>
+                            <input 
+                                type="text" 
+                                id="episodeInfo" 
+                                placeholder="e.g., S01E05 or Movie Complete"
+                                required
+                            >
+                        </div>
+                        <div class="form-group">
+                            <label for="watchCount">Watch Count *</label>
+                            <input 
+                                type="number" 
+                                id="watchCount" 
+                                value="1" 
+                                min="1"
+                                required
+                            >
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="notes">Notes (Optional)</label>
+                        <textarea 
+                            id="notes" 
+                            placeholder="Add any notes about this watch..."
+                            rows="3"
+                        ></textarea>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" id="cancelSearch" class="btn-secondary">Cancel</button>
+                        <button type="submit" class="btn-primary">✓ Add Entry</button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Viewing History Section -->
+            <section class="history-section">
+                <h2>📺 Viewing History</h2>
+                
+                <div class="filter-controls">
+                    <input 
+                        type="text" 
+                        id="filterInput" 
+                        placeholder="Search entries..."
+                        class="filter-input"
+                    >
+                    <select id="filterType" class="filter-select">
+                        <option value="">All Types</option>
+                        <option value="tv">TV Shows</option>
+                        <option value="movie">Movies</option>
+                    </select>
+                </div>
+
+                <div id="entriesList" class="entries-list">
+                    <!-- Entries will be loaded here -->
+                </div>
+            </section>
+        </main>
+
+        <!-- Edit Modal -->
+        <div id="editModal" class="modal" style="display: none;">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Edit Entry</h2>
+                    <button class="modal-close" onclick="closeEditModal()">&times;</button>
+                </div>
+                <form id="editForm" class="modal-body">
+                    <div class="form-group">
+                        <label for="editTitle">Title</label>
+                        <input type="text" id="editTitle" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="editEpisode">Episode Info</label>
+                        <input type="text" id="editEpisode" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="editWatchCount">Watch Count</label>
+                        <input type="number" id="editWatchCount" min="1" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="editNotes">Notes</label>
+                        <textarea id="editNotes" rows="3"></textarea>
+                    </div>
+                    <div class="modal-actions">
+                        <button type="button" class="btn-secondary" onclick="closeEditModal()">Cancel</button>
+                        <button type="submit" class="btn-primary">Save Changes</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Notification Toast -->
+        <div id="notification" class="notification" style="display: none;"></div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}?v={{ range(1, 10000) | random }}"></script>
+</body>
+</html>
